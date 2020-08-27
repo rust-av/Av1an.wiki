@@ -7,7 +7,6 @@ Av1an splits the source video into small chunks that are encoded in parallel. Th
 
 | Chunk Method | Frame accurate?    | No intermediate files? | Fast?                   | No other dependencies? |
 |--------------|--------------------|------------------------|-------------------------|------------------------|
-| segment      | :x:                | :x:                    | :heavy_check_mark:      | :heavy_check_mark:     |
 | select       | :heavy_check_mark: | :heavy_check_mark:     | :x:                     | :heavy_check_mark:     |
 | vs_ffms2     | :heavy_check_mark: | :heavy_check_mark:     | :heavy_check_mark:      | :x:                    |
 | hybrid       | :heavy_check_mark: | :x:                    | :heavy_check_mark:\[1\] | :heavy_check_mark:     |
