@@ -18,9 +18,6 @@ Av1an splits the source video into small chunks that are encoded in parallel. Th
 
 ## In-depth explanation
 
-### segment
-This method uses [ffmpeg's segment muxer](https://ffmpeg.org/ffmpeg-formats.html#segment_002c-stream_005fsegment_002c-ssegment) to split a source file into different small files. The video stream from the source file is copied to the chunk files, so this consumes an additional amount of hard drive space roughly equal to the size of the source video. Since the video is copied, each chunk file must start on a keyframe. Depending on where keyframes are placed in the source, this may or may not be a scene cut frame.
-
 ### select
 This method uses [ffmpeg's select filter](https://ffmpeg.org/ffmpeg-filters.html#select_002c-aselect) to only output the frames in a given chunk from the source file. This method needs to decode all frames that occur before a chunk, so for chunks near the end of a long source, this takes a long time. This method can take as much as 30% longer to complete an encode than segment on a 30 minute 30 fps video.
 
